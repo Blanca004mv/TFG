@@ -375,11 +375,11 @@ class RGBXTransformer(nn.Module):
         """
         B = x_rgb.shape[0]
         outs = []
-        outs_fused = []
+        outs_rgb = []
+        outs_e = []
 
         # stage 1
         x_rgb, H, W = self.patch_embed1(x_rgb)
-        # B H*W/16 C
         x_e, _, _ = self.extra_patch_embed1(x_e)
         for i, blk in enumerate(self.block1):
             x_rgb = blk(x_rgb, H, W)
@@ -393,7 +393,8 @@ class RGBXTransformer(nn.Module):
         x_rgb, x_e = self.FRMs[0](x_rgb, x_e)
         x_fused = self.FFMs[0](x_rgb, x_e)
         outs.append(x_fused)
-
+        outs_rgb.append(x_rgb)
+        outs_e.append(x_e)
 
         # stage 2
         x_rgb, H, W = self.patch_embed2(x_rgb)
@@ -410,7 +411,8 @@ class RGBXTransformer(nn.Module):
         x_rgb, x_e = self.FRMs[1](x_rgb, x_e)
         x_fused = self.FFMs[1](x_rgb, x_e)
         outs.append(x_fused)
-
+        outs_rgb.append(x_rgb)
+        outs_e.append(x_e)
 
         # stage 3
         x_rgb, H, W = self.patch_embed3(x_rgb)
@@ -427,7 +429,8 @@ class RGBXTransformer(nn.Module):
         x_rgb, x_e = self.FRMs[2](x_rgb, x_e)
         x_fused = self.FFMs[2](x_rgb, x_e)
         outs.append(x_fused)
-
+        outs_rgb.append(x_rgb)
+        outs_e.append(x_e)
 
         # stage 4
         x_rgb, H, W = self.patch_embed4(x_rgb)
@@ -444,8 +447,10 @@ class RGBXTransformer(nn.Module):
         x_rgb, x_e = self.FRMs[3](x_rgb, x_e)
         x_fused = self.FFMs[3](x_rgb, x_e)
         outs.append(x_fused)
+        outs_rgb.append(x_rgb)
+        outs_e.append(x_e)
 
-        return outs
+        return outs, outs_rgb, outs_e
 
     def forward(self, x_rgb, x_e):
         out = self.forward_features(x_rgb, x_e)

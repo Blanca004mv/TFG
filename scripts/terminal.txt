@@ -1,0 +1,668 @@
+#######################################################
+# Weighted Cross-Entropy Loss
+## Train loss-soft = 0.2 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.2 `
+  --device cuda
+
+## Test loss-soft = 0.2 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.2 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.2.cce5.best.pth `
+  --test-only
+
+## Train loss-soft = 0.25 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.25 `
+  --device cuda
+
+## Test loss-soft = 0.25 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.25 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.25.ba08.best.pth `
+  --test-only
+
+## Train loss-soft = 0.3 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.3 `
+  --device cuda
+
+## Test loss-soft = 0.3 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.3 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.3.7439.best.pth `
+  --test-only
+
+## Train loss-soft = 0.35 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --device cuda
+
+## Test loss-soft = 0.35 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35.54bb.best.pth `
+  --test-only
+
+## Train loss-soft = 0.4 
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.40 `
+  --device cuda
+
+## Test loss-soft = 0.4
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.40 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.4.8198.best.pth `
+  --test-only
+
+################################################
+# Focal loss (loss-soft = 0.35)
+## Train focal-gamma = 2
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --device cuda
+
+## Test focal-gamma = 2
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.focal_soft0.35_g2.0.e4fc.best.pth `
+  --test-only
+
+## Train focal-gamma = 1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 1.0 `
+  --loss-soft 0.35 `
+  --device cuda
+
+## Test focal-gamma = 1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 1.0 `
+  --loss-soft 0.35 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.focal_soft0.35_g1.0.79d9.best.pth `
+  --test-only
+
+# Train focal-gamma = 3
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 3.0 `
+  --loss-soft 0.35 `
+  --device cuda
+
+## Test focal-gamma = 3
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss focal `
+  --focal-gamma 3.0 `
+  --loss-soft 0.35 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.focal_soft0.35_g3.0.5f0e.best.pth `
+  --test-only
+
+###############################################
+# Multifocal (soft-loss=0.35, focal-gamma=2)
+# Train aux-weight=0
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.0 `
+  --device cuda 
+
+# Test aux-weight = 0
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.0 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.multifocal_soft0.35_g2.0_aux0.0.1da6.best.pth `
+  --test-only
+
+# Train aux-weight=1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 1.0 `
+  --device cuda
+
+# Test aux-weight = 1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 1.0 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.multifocal_soft0.35_g2.0_aux1.0.4233.best.pth `
+  --test-only
+
+# Train aux-weight=0.5
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.5 `
+  --device cuda
+
+# Test aux-weight = 0.5
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.5 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.multifocal_soft0.35_g2.0_aux0.5.b78b.best.pth `
+  --test-only
+
+# Train aux-weight=0.75
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.75 `
+  --device cuda
+
+# Test aux-weight = 0.75
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 0.75 `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.multifocal_soft0.35_g2.0_aux0.75.6d12.best.pth `
+  --test-only
+
+# Train aux-weight=1 dynamic modulation
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 1.0 `
+  --dynamic-mod `
+  --device cuda
+
+# Test aux-weight=1 dynamic modulation
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss multifocal `
+  --focal-gamma 2.0 `
+  --loss-soft 0.35 `
+  --aux-weight 1.0 `
+  --dynamic-mod `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.multifocal_soft0.35_g2.0_aux1.0_dyn.477e.best.pth `
+  --test-only
+
+######################################################
+# Data augmentation (soft-loss = 0.35)
+
+## Train geometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --device cuda
+
+## Test geometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_aug-geometric.c494.best.pth `
+  --test-only
+
+## Train photometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode photometric `
+  --device cuda
+
+## Test photometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode photometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_aug-photometric.6983.best.pth `
+  --test-only
+
+## Train geometric and photometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode both `
+  --device cuda
+
+## Test geometric and photometric
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode photometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_aug-both.856a.best.pth `
+  --test-only
+
+###########################################################
+# Soft iou (geometric augmentation)
+## Train soft iou, ignore background
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss soft_iou `
+  --ignore-bg-iou `
+  --aug-mode geometric `
+  --device cuda
+
+## Test soft iou, ignore background
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss soft_iou `
+  --ignore-bg-iou `
+  --aug-mode geometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.softiou_nobg_aug-geometric.ec21.best.pth `
+  --test-only
+
+## Train soft iou + ce, ignore background
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce_softiou `
+  --loss-soft 0.35 `
+  --ignore-bg-iou `
+  --aug-mode geometric `
+  --device cuda
+
+## Test soft iou + ce, ignore background
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce_softiou `
+  --loss-soft 0.35 `
+  --ignore-bg-iou `
+  --aug-mode geometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_softiou_nobg_aug-geometric.4379.best.pth `
+  --test-only
+
+## Train soft iou + ce
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce_softiou `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --device cuda
+
+## Test soft iou + ce
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce_softiou `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --device cuda `
+  --resume checkpoints/cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_softiou_aug-geometric.a302.best.pth `
+  --test-only
+
+
+#####################################################
+# Rotation
+## Train
+py -m scripts.train_rotnet `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0_rotnet `
+  --input-mode rgb,hyper_pca3 `
+  --batch-size 8 `
+  --lr 1e-4 `
+  --max-epoch 50 `
+  --device cuda
+
+################################################################
+# SSL
+## Train rotation backbone-lr-mult = 0.25
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --pretrained-backbone checkpoints\cmx_b0_rotnet.rgb,hyper_pca3.rotnet.336f.best.pth `
+  --backbone-lr-mult 0.25 `
+  --device cuda
+
+## Test rotation backbone-lr-mult = 0.25
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --pretrained-backbone checkpoints\cmx_b0_rotnet.rgb,hyper_pca3.rotnet.336f.best.pth `
+  --backbone-lr-mult 0.25 `
+  --resume checkpoints\cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_aug-geometric_ssl-rotnet.0f10.best.pth `
+  --test-only `
+  --device cuda
+
+## Train rotation backbone-lr-mult = 1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --pretrained-backbone checkpoints\cmx_b0_rotnet.rgb,hyper_pca3.rotnet.336f.best.pth `
+  --backbone-lr-mult 1 `
+  --device cuda
+
+## Test rotation backbone-lr-mult = 1
+py -m scripts.train_model `
+  --data-path data `
+  --results-path checkpoints `
+  --model cmx_b0 `
+  --input-mode rgb,hyper_pca3 `
+  --target-mode labels_rgb `
+  --batch-size 8 `
+  --max-epoch 200 `
+  --loss ce `
+  --loss-soft 0.35 `
+  --aug-mode geometric `
+  --pretrained-backbone checkpoints\cmx_b0_rotnet.rgb,hyper_pca3.rotnet.336f.best.pth `
+  --backbone-lr-mult 1 `
+  --resume checkpoints\cmx_b0.rgb,hyper_pca3.labels_rgb.ce_soft0.35_aug-geometric_ssl-rotnet.2604.best.pth `
+  --test-only `
+  --device cuda

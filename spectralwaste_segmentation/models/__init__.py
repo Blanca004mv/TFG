@@ -55,6 +55,21 @@ class CMX(torch.nn.Module):
         return self.model(input1, input2)
 
 
+# 1. NUEVO ENVOLTORIO PARA PREDICCIÓN DE ROTACIONES (SSL)
+class CMXRotation(torch.nn.Module):
+    def __init__(self, in_channels: list[int], num_classes: int, encoder: str):
+        super().__init__()
+        assert len(in_channels) == 2 and in_channels[0] == 3
+        self.model = cmx.CMXRotationModel(
+            extra_in_chans=in_channels[1],
+            num_rotations=num_classes,
+            encoder=encoder
+        )
+
+    def forward(self, inputs):
+        input1, input2 = inputs
+        return self.model(input1, input2)
+
 
 # ==========================================
 # FABRICATOR DE MODELOS
@@ -70,6 +85,9 @@ def create_model(name, in_channels, num_classes):
         model = SegFormerMultimodal(in_channels, num_classes, 'mit_b0')
     elif name == 'cmx_b0':
         model = CMX(in_channels, num_classes, 'mit_b0')
+    # 2. REGISTRO DEL MODELO ROTNET EN create_model
+    elif name == 'cmx_b0_rotnet':
+        model = CMXRotation(in_channels, num_classes, 'mit_b0')
     else:
         raise ValueError(f'Unknown model: {name}')
     return model
@@ -92,6 +110,10 @@ def create_optimizers(name, model, max_epochs):
         optimizer = torch.optim.AdamW(model.model.parameters(), lr=1e-3)
         lr_scheduler = torch.optim.lr_scheduler.PolynomialLR(optimizer, max_epochs, 0.1)
     elif name == 'cmx_b0':
+        optimizer = torch.optim.AdamW(model.model.parameters(), lr=1e-3)
+        lr_scheduler = torch.optim.lr_scheduler.PolynomialLR(optimizer, max_epochs, 0.9)
+    # 3. REGISTRO DEL OPTIMIZADOR ROTNET EN create_optimizers
+    elif name == 'cmx_b0_rotnet':
         optimizer = torch.optim.AdamW(model.model.parameters(), lr=1e-3)
         lr_scheduler = torch.optim.lr_scheduler.PolynomialLR(optimizer, max_epochs, 0.9)
     else:
